@@ -9,12 +9,16 @@
     <!-- Google Fonts (Noto Sans KR & Poppins) -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Firebase SDK (Compat Version for Easy Integration) -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+
     <style>
         body {
             font-family: 'Noto Sans KR', 'Poppins', sans-serif;
             background-color: #0f172a;
         }
-        /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -76,32 +80,25 @@
                 <div class="bg-slate-950/80 rounded-xl h-72 border border-slate-800/80 flex flex-col items-center justify-end p-4 relative">
                     <!-- Plastic Container / Jar Outline -->
                     <div class="absolute bottom-20 w-36 h-48 border-2 border-slate-700/60 rounded-t-3xl rounded-b-lg bg-slate-900/20 backdrop-blur-[1px] flex flex-col items-center justify-between py-2">
-                        <!-- Cap of the Jar -->
                         <div class="w-28 h-4 bg-slate-700 border border-slate-600 rounded shadow-md -mt-5 flex items-center justify-center">
                             <span class="text-[8px] text-slate-400 font-mono">CLOSED CAP</span>
                         </div>
                         
-                        <!-- Zipper Bag inside Jar -->
                         <div id="macro-zipper-bag" class="w-24 h-24 border border-blue-500/40 rounded-lg bg-blue-500/5 relative flex items-center justify-center transition-all duration-300 ease-out" style="transform: scale(0.9); border-radius: 4px;">
-                            <!-- Blue Seal Line -->
                             <div class="absolute top-2 left-0 w-full h-1 bg-blue-500/80"></div>
                             
-                            <!-- Dry Ice Chunk (Solid) -->
                             <div id="macro-dry-ice" class="w-12 h-12 bg-gradient-to-br from-white to-blue-200 rounded shadow-inner border border-blue-100/30 flex items-center justify-center transition-all duration-300" style="opacity: 1; transform: scale(1);">
                                 <span class="text-[9px] text-slate-800 font-black tracking-tighter">고체</span>
                             </div>
                             
-                            <!-- Sublimating Gas Fog Effect -->
                             <div id="macro-gas-fog" class="absolute inset-0 bg-white/10 rounded-lg pointer-events-none transition-all duration-300" style="opacity: 0;"></div>
                         </div>
-                        <div></div> <!-- spacing element -->
+                        <div></div>
                     </div>
                     
                     <!-- Electronic Scale (전자저울) -->
                     <div class="w-52 bg-gradient-to-b from-slate-700 to-slate-800 border border-slate-600 rounded-lg px-3 py-2 flex flex-col items-center shadow-lg z-10">
-                        <!-- Plate -->
                         <div class="w-48 h-1.5 bg-slate-600 rounded-full mb-1"></div>
-                        <!-- LCD Panel -->
                         <div class="w-36 bg-emerald-950/90 border border-emerald-800/60 rounded px-2 py-1 flex justify-between items-center font-mono">
                             <span class="text-[8px] text-emerald-600 font-bold uppercase">MASS</span>
                             <span class="text-md font-bold text-emerald-400 tracking-wider">93.1 g</span>
@@ -165,8 +162,6 @@
 
         <!-- Dashboard & Controls -->
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl flex flex-col gap-5">
-            
-            <!-- Main Slider Control & Playback Integrated Panel -->
             <div class="bg-slate-950 rounded-xl p-4 border border-slate-800/60 flex flex-col gap-4">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                     <div class="flex items-center gap-2">
@@ -179,17 +174,14 @@
                     <span id="time-display" class="font-mono text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full border border-slate-700">시간 T = 0초 (초기 상태)</span>
                 </div>
                 
-                <!-- Interactive Slide Control & Speed buttons -->
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                     <span class="text-xs font-bold text-blue-400 shrink-0 text-center sm:text-left">🧊 고체 상태</span>
-                    
                     <div class="relative w-full flex items-center py-2 sm:py-0">
                         <input id="time-slider" type="range" min="0" max="100" value="0" class="w-full h-2.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500 transition-all duration-150">
                     </div>
-                    
                     <span class="text-xs font-bold text-cyan-400 shrink-0 text-center sm:text-right">💨 기체 상태</span>
                     
-                    <!-- Embedded Playback Controls -->
+                    <!-- Playback Controls -->
                     <div class="flex items-center justify-center gap-1.5 shrink-0 border-t sm:border-t-0 sm:border-l border-slate-800 pt-3 sm:pt-0 sm:pl-4">
                         <button id="btn-play" class="flex items-center gap-1 px-3 py-2 bg-cyan-600 hover:bg-cyan-500 text-slate-950 font-bold text-xs rounded-lg transition-colors shadow-lg shadow-cyan-950/40">
                             <i class="fa-solid fa-play"></i> 자동 진행
@@ -204,7 +196,6 @@
                 </div>
             </div>
             
-            <!-- Variable Analysis Board -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
                 <div class="bg-slate-950/40 p-3 rounded-xl border border-slate-800 flex flex-col items-center">
                     <span class="text-slate-400 text-[10px] uppercase font-bold tracking-wider">독립 변인</span>
@@ -225,7 +216,7 @@
             </div>
         </div>
 
-        <!-- 개념확인 학습지 (Worksheet) Section (Replaced '가상 학습지' name and positioned at bottom) -->
+        <!-- 개념확인 학습지 Section -->
         <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl flex flex-col gap-4">
             <div class="flex justify-between items-center border-b border-slate-800 pb-3">
                 <div class="flex items-center gap-2">
@@ -280,9 +271,9 @@
         </section>
     </main>
 
-    <!-- Teacher Dashboard Panel (Conditional Drawer View) -->
+    <!-- Teacher Dashboard Panel -->
     <div id="teacher-dashboard-panel" class="hidden fixed inset-0 bg-slate-950/95 z-40 flex items-center justify-center p-4 md:p-8 backdrop-blur-md">
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-6xl h-[90vh] flex flex-col justify-between shadow-2xl overflow-hidden animate-fade-in">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-6xl h-[90vh] flex flex-col justify-between shadow-2xl overflow-hidden">
             <!-- Dashboard Header -->
             <div class="bg-slate-950 px-6 py-4 border-b border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
@@ -306,7 +297,6 @@
             
             <!-- Main Content Grid inside Dashboard -->
             <div class="flex-grow overflow-y-auto p-6 flex flex-col gap-5">
-                <!-- Evaluation Achievement Criteria description info -->
                 <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800 flex items-center gap-3 text-xs leading-relaxed text-slate-300">
                     <span class="bg-cyan-950 text-cyan-400 px-2 py-1 rounded font-bold shrink-0">[9과04-03 성취기준]</span>
                     <span>"여러 가지 물질의 상태 변화를 관찰하고, 이를 입자 모형으로 설명할 수 있다." ➡️ 본 시스템은 질량 불변(개수 보존) 및 부피 변화(입자간 거리 확장) 핵심 키워드를 기준으로 수준별 AI 진단을 내립니다.</span>
@@ -324,7 +314,7 @@
                             </tr>
                         </thead>
                         <tbody id="submissions-list-container" class="divide-y divide-slate-800 text-slate-300">
-                            <!-- Populated dynamically via JS -->
+                            <!-- Populated dynamically -->
                         </tbody>
                     </table>
                 </div>
@@ -333,14 +323,14 @@
             <!-- Dashboard Footer statistics -->
             <div class="bg-slate-950 px-6 py-3 border-t border-slate-800 flex justify-between items-center text-xs text-slate-400">
                 <span>실시간 총 제출 인원: <strong id="stat-total" class="text-white">0명</strong></span>
-                <span>비밀번호 보호 모드 구동 중 | 성취수준 관리 패널</span>
+                <span>실시간 데이터베이스 연동 활성화 상태 | 성취수준 관리 패널</span>
             </div>
         </div>
     </div>
 
     <!-- Login Modal -->
     <div id="login-modal" class="hidden fixed inset-0 bg-slate-950/80 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl flex flex-col gap-4 animate-scale-up">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl flex flex-col gap-4">
             <h4 class="text-md font-bold text-white flex items-center gap-1.5">
                 <i class="fa-solid fa-shield-halved text-cyan-400"></i> 교사용 인증 비밀번호 입력
             </h4>
@@ -372,7 +362,22 @@
 
     <!-- Script Block for Simulation & Interactions -->
     <script>
-        // Global Constants
+        // --- 1. 파이어베이스 초기 설정 (선생님의 값 완벽 적용) ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyCT3y0jXJC2azCDRAXzFkHxiyRSLrzBBs",
+            authDomain: "science1-7ccbb.firebaseapp.com",
+            databaseURL: "https://science1-7ccbb-default-rtdb.firebaseio.com",
+            projectId: "science1-7ccbb",
+            storageBucket: "science1-7ccbb.firebasestorage.app",
+            messagingSenderId: "913115205339",
+            appId: "1:913115205339:web:3eccfb9d4234d725c886fe"
+        };
+
+        // Firebase 초기화 진행
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // Global Constants & State Variables
         const TOTAL_PARTICLES = 15;
         let particles = [];
         let isPlaying = false;
@@ -391,30 +396,27 @@
         class CO2Particle {
             constructor(id) {
                 this.id = id;
-                this.radius = 6.5; // Size increased as requested (under 20 particles)
+                this.radius = 6.5; 
                 this.x = 0;
                 this.y = 0;
                 this.vx = (Math.random() - 0.5) * 4;
                 this.vy = (Math.random() - 0.5) * 4;
                 this.isGas = false;
-                this.lx = 0; // Lattice Solid X target
-                this.ly = 0; // Lattice Solid Y target
+                this.lx = 0; 
+                this.ly = 0; 
             }
 
             update(bagLeft, bagTop, bagWidth, bagHeight, tVal) {
                 if (!this.isGas) {
-                    // Solid Vibrational Physics
                     const vibrationStrength = 0.4 + (tVal / 100) * 0.5;
                     this.x += (this.lx - this.x) * 0.15;
                     this.y += (this.ly - this.y) * 0.15;
                     this.x += (Math.random() - 0.5) * vibrationStrength;
                     this.y += (Math.random() - 0.5) * vibrationStrength;
                 } else {
-                    // Gas Free-flight Physics
                     this.x += this.vx;
                     this.y += this.vy;
 
-                    // Bag wall boundary collision
                     const minX = bagLeft + this.radius + 10;
                     const maxX = bagLeft + bagWidth - this.radius - 10;
                     const minY = bagTop + this.radius + 14;
@@ -425,7 +427,6 @@
                     if (this.y < minY) { this.y = minY; this.vy *= -1; }
                     if (this.y > maxY) { this.y = maxY; this.vy *= -1; }
 
-                    // Speed normalization
                     const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
                     const targetSpeed = 2.0 + (tVal / 100) * 1.5;
                     if (speed < 0.5) {
@@ -481,7 +482,7 @@
             });
         }
 
-        // Calculate Grid coordinates (5 cols x 3 rows = 15 particles)
+        // Calculate grid (5 cols x 3 rows = 15 particles)
         function updateLatticePositions() {
             const tVal = parseInt(slider.value);
             const bagDims = getBagDimensions(tVal);
@@ -509,7 +510,6 @@
             }
         }
 
-        // Get Bag Boundary Dims
         function getBagDimensions(tVal) {
             const percent = tVal / 100;
             const startWidth = 110;
@@ -526,7 +526,6 @@
             return { left, top, width: currentWidth, height: currentHeight };
         }
 
-        // Draw Plastic Zipper bag
         function drawZipperBag(bag) {
             ctx.beginPath();
             ctx.rect(bag.left, bag.top, bag.width, bag.height);
@@ -537,7 +536,6 @@
             ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)';
             ctx.stroke();
             
-            // Seal line
             ctx.beginPath();
             ctx.moveTo(bag.left, bag.top + 10);
             ctx.lineTo(bag.left + bag.width, bag.top + 10);
@@ -545,12 +543,10 @@
             ctx.strokeStyle = '#0284c7';
             ctx.stroke();
             
-            // Slider block
             ctx.fillStyle = '#38bdf8';
             ctx.fillRect(bag.left + 15, bag.top + 3, 6, 12);
         }
 
-        // Animation Tick
         function tick() {
             initCanvas();
             ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -583,7 +579,6 @@
             animationFrameId = requestAnimationFrame(tick);
         }
 
-        // Sync and update labels
         function updateStatusLabels(tVal) {
             timeDisplay.textContent = `시간 T = ${tVal}초 ` + (tVal === 0 ? '(초기)' : tVal === 100 ? '(승화 완료)' : '(승화 진행 중)');
             
@@ -644,7 +639,6 @@
             }
         }
 
-        // Playback controllers
         function startPlay() {
             if (isPlaying) return;
             isPlaying = true;
@@ -661,7 +655,7 @@
                     isPlaying = false;
                     btnPlay.classList.remove('hidden');
                     btnPause.classList.add('hidden');
-                    showModal('📢 가상 실험 완료', '드라이아이스(고체)가 실온의 열을 온전히 흡수하여 이산화 탄소(기체)로 승화 완료되었습니다. 지퍼백의 부피 변화와 15개 보존 입자의 자유로운 분자 확산 운동을 확인하고 학습지를 채워 제출해 보세요!');
+                    showModal('📢 가상 실험 완료', '드라이아이스(고체)가 실온의 열을 온전히 흡수하여 이산화 탄소(기체)로 승화 완료되었습니다. 지퍼백의 부피 변화와 15개 보존 입자의 자유로운 분자 확산 운동을 확인하고 개념확인 학습지를 채워 제출해 보세요!');
                 }
             }, 55);
         }
@@ -681,7 +675,6 @@
             setupParticles();
         }
 
-        // Custom Notification Modals
         function showModal(title, text) {
             document.getElementById('modal-title').innerHTML = title;
             document.getElementById('modal-body').innerHTML = text;
@@ -716,7 +709,7 @@
             return { achievement, feedback };
         }
 
-        // Student Submit logic
+        // --- 2. 파이어베이스 실시간 연동 제출 로직 ---
         function submitWorksheet() {
             const studentId = document.getElementById('student-id').value.trim();
             const studentName = document.getElementById('student-name').value.trim();
@@ -734,28 +727,45 @@
 
             const aiResult = generateAIFeedback(ansQ1, ansQ2);
             const submission = {
-                id: Date.now(),
                 student: `${studentId} ${studentName}`,
                 q1: ansQ1,
                 q2: ansQ2,
                 aiAchievement: aiResult.achievement,
                 feedbackDraft: aiResult.feedback,
-                isApproved: false, // Teacher's check status
+                isApproved: false, 
                 date: new Date().toLocaleString()
             };
 
-            submissions.push(submission);
-            saveSubmissions();
-            renderSubmissions();
-            
-            // clear fields
-            document.getElementById('ans-q1').value = "";
-            document.getElementById('ans-q2').value = "";
-            
-            showModal('🎉 제출 완료', '축하합니다! ' + studentId + ' ' + studentName + ' 학생의 개념확인 학습지 답안과 가상 입자 실험 관찰 데이터가 안전하게 교사용 대시보드로 실시간 송신되었습니다. 선생님의 피드백을 기다려주세요.');
+            // 파이어베이스 실시간 데이터베이스에 누적 저장
+            database.ref('student_submissions').push(submission)
+                .then(() => {
+                    document.getElementById('ans-q1').value = "";
+                    document.getElementById('ans-q2').value = "";
+                    showModal('🎉 제출 완료', '축하합니다! ' + studentId + ' ' + studentName + ' 학생의 개념확인 학습지 답안과 관찰 데이터가 안전하게 교사용 대시보드로 실시간 송신되었습니다.');
+                })
+                .catch((error) => {
+                    console.error("Firebase Error:", error);
+                    showModal('❌ 전송 오류', '네트워크 혹은 파이어베이스 권한 설정 문제로 전송에 실패했습니다. (보안 규칙을 "테스트 모드"로 켰는지 다시 확인해 주세요.)');
+                });
         }
 
-        // Teacher authentication modal triggers
+        // --- 3. 파이어베이스 실시간 대시보드 리스너 연동 ---
+        function listenToSubmissions() {
+            database.ref('student_submissions').on('value', (snapshot) => {
+                const data = snapshot.val();
+                submissions = [];
+                if (data) {
+                    Object.keys(data).forEach(key => {
+                        submissions.push({
+                            firebaseKey: key, // 파이어베이스 내 데이터 고유 키값
+                            ...data[key]
+                        });
+                    });
+                }
+                renderSubmissions();
+            });
+        }
+
         function openTeacherLogin() {
             document.getElementById('login-modal').classList.remove('hidden');
         }
@@ -770,25 +780,12 @@
             if (pwd === "science123") {
                 closeLoginModal();
                 document.getElementById('teacher-dashboard-panel').classList.remove('hidden');
-                renderSubmissions();
+                listenToSubmissions(); // 로그인 성공 시 파이어베이스 실시간 리스너 연결
             } else {
                 showModal('❌ 로그인 실패', '비밀번호가 일치하지 않습니다. 비밀번호를 다시 확인해 주세요.');
             }
         }
 
-        // Storage controllers
-        function saveSubmissions() {
-            localStorage.setItem('dryice_labs_sub', JSON.stringify(submissions));
-        }
-
-        function loadSubmissions() {
-            const raw = localStorage.getItem('dryice_labs_sub');
-            if (raw) {
-                submissions = JSON.parse(raw);
-            }
-        }
-
-        // Dashboard submissions lists rendering
         function renderSubmissions() {
             const container = document.getElementById('submissions-list-container');
             container.innerHTML = "";
@@ -809,7 +806,6 @@
                 const tr = document.createElement('tr');
                 tr.className = "border-b border-slate-800 hover:bg-slate-900/50 transition-colors";
                 
-                // Color mapping for score
                 let badgeColor = "bg-rose-950 text-rose-400 border-rose-800";
                 if (sub.aiAchievement === "상") badgeColor = "bg-emerald-950 text-emerald-400 border-emerald-800";
                 if (sub.aiAchievement === "중") badgeColor = "bg-amber-950 text-amber-400 border-amber-800";
@@ -834,15 +830,15 @@
                     </td>
                     <td class="p-3 align-top text-slate-300 border-r border-slate-800/40">
                         <span class="text-[10px] text-slate-400 block font-bold mb-1">✍️ AI 초안 제공 (교사 맞춤 수동 보정 가능)</span>
-                        <textarea oninput="updateDraftText(${sub.id}, this.value)" rows="5" class="w-full text-[11px] p-2.5 rounded-lg bg-slate-950 border border-slate-800 focus:border-cyan-500 outline-none text-slate-200 resize-none leading-relaxed font-mono">${sub.feedbackDraft}</textarea>
+                        <textarea oninput="updateDraftText('${sub.firebaseKey}', this.value)" rows="5" class="w-full text-[11px] p-2.5 rounded-lg bg-slate-950 border border-slate-800 focus:border-cyan-500 outline-none text-slate-200 resize-none leading-relaxed font-mono">${sub.feedbackDraft}</textarea>
                     </td>
                     <td class="p-3 align-top text-center">
                         <div class="flex flex-col gap-2 justify-center items-center h-full pt-4">
                             ${sub.isApproved ? 
                                 `<span class="px-2 py-1 bg-emerald-950 text-emerald-400 font-bold rounded-lg border border-emerald-900/40 text-[10px] flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> 검토완료</span>` :
-                                `<button onclick="approveFeedback(${sub.id})" class="px-2.5 py-1.5 bg-cyan-600 hover:bg-cyan-500 text-slate-950 font-bold text-[10px] rounded-lg shadow-md transition-colors w-full flex items-center justify-center gap-1"><i class="fa-solid fa-signature"></i> 전송확정</button>`
+                                `<button onclick="approveFeedback('${sub.firebaseKey}')" class="px-2.5 py-1.5 bg-cyan-600 hover:bg-cyan-500 text-slate-950 font-bold text-[10px] rounded-lg shadow-md transition-colors w-full flex items-center justify-center gap-1"><i class="fa-solid fa-signature"></i> 전송확정</button>`
                             }
-                            <button onclick="deleteSubmission(${sub.id})" class="px-2 py-1 bg-slate-800 hover:bg-red-950 hover:text-red-400 text-slate-500 rounded-lg text-[9px] transition-colors w-full border border-slate-700/60"><i class="fa-solid fa-trash-can"></i> 제거</button>
+                            <button onclick="deleteSubmission('${sub.firebaseKey}')" class="px-2 py-1 bg-slate-800 hover:bg-red-950 hover:text-red-400 text-slate-500 rounded-lg text-[9px] transition-colors w-full border border-slate-700/60"><i class="fa-solid fa-trash-can"></i> 제거</button>
                         </div>
                     </td>
                 `;
@@ -850,40 +846,35 @@
             });
         }
 
-        // Live updating teacher feedback text
-        function updateDraftText(id, text) {
-            const index = submissions.findIndex(s => s.id === id);
-            if (index !== -1) {
-                submissions[index].feedbackDraft = text;
-                saveSubmissions();
+        // Live update database on keystroke
+        function updateDraftText(firebaseKey, text) {
+            database.ref('student_submissions/' + firebaseKey).update({
+                feedbackDraft: text
+            });
+        }
+
+        // Freeze feedback (Approved state)
+        function approveFeedback(firebaseKey) {
+            database.ref('student_submissions/' + firebaseKey).update({
+                isApproved: true
+            }).then(() => {
+                showModal('📝 피드백 배포 완료', `선택한 학생의 데이터에 대한 교사용 첨삭 결과가 확정되었습니다.`);
+            });
+        }
+
+        function deleteSubmission(firebaseKey) {
+            if (confirm("정말로 이 학생의 제출 결과를 실시간 데이터베이스에서 영구히 삭제하시겠습니까?")) {
+                database.ref('student_submissions/' + firebaseKey).remove();
             }
         }
 
-        // Teacher approves and freezes AI feedback
-        function approveFeedback(id) {
-            const index = submissions.findIndex(s => s.id === id);
-            if (index !== -1) {
-                submissions[index].isApproved = true;
-                saveSubmissions();
-                renderSubmissions();
-                showModal('📝 피드백 배포 완료', `${submissions[index].student} 학생의 데이터가 최종 검토 완료되었습니다. 개별 교사용 첨삭 결과가 확정되었습니다.`);
-            }
-        }
-
-        function deleteSubmission(id) {
-            submissions = submissions.filter(s => s.id !== id);
-            saveSubmissions();
-            renderSubmissions();
-        }
-
-        // CSV Export function with UTF-8 BOM protection
         function exportCSV() {
             if (submissions.length === 0) {
                 showModal('⚠️ 안내', '다운로드할 데이터가 없습니다.');
                 return;
             }
 
-            let csvContent = "\uFEFF"; // BOM for Excel Han-geul support
+            let csvContent = "\uFEFF"; 
             csvContent += "제출일시,학생이름,문항1답변(질량),문항2답변(부피),AI진단수준,교사최종피드백,확정상태\n";
 
             submissions.forEach(s => {
@@ -909,11 +900,9 @@
             document.body.removeChild(link);
         }
 
-        // Create mock data
         function loadMockData() {
             const mock = [
                 {
-                    id: 111111,
                     student: "1학년 3반 12번 김민지",
                     q1: "돋보기 속 입자의 개수는 15개로 항상 일정합니다. 기체가 되어 날아가도 입자의 총수량과 종류가 바뀌지 않아서 저울의 질량 수치가 93.1g으로 유지됩니다.",
                     q2: "지퍼백이 터질 듯이 팽창하여 엄청 커집니다. 고체일 때 다닥다닥 붙어있던 이산화 탄소 입자들이 기체가 되며 멀어지고 엄청 자유롭게 날아가서 자리를 크게 차지하기 때문입니다.",
@@ -923,7 +912,6 @@
                     date: new Date().toLocaleString()
                 },
                 {
-                    id: 222222,
                     student: "1학년 3반 04번 박정우",
                     q1: "처음에 15개였던 입자 수가 승화한 후에도 15개로 같습니다. 개수가 안 변하니까 저울 질량도 그대로 일정해요.",
                     q2: "부피는 매우 증가해서 지퍼백이 부풀어 오릅니다. 기체가 되어서 입자들이 엄청 활발해지고 무작위로 돌아다닙니다. 그래서 거리가 넓어집니다.",
@@ -933,7 +921,6 @@
                     date: new Date().toLocaleString()
                 },
                 {
-                    id: 333333,
                     student: "1학년 3반 19번 최준영",
                     q1: "기체가 되어서 드라이아이스가 다 녹아 사라졌기 때문에 입자들도 공기 중으로 날아가 가벼워져 질량이 줄어듭니다.",
                     q2: "지퍼백이 부풀어서 부피가 늘어납니다. 이산화 탄소 기체가 되어서 입자들이 더 커지기 때문입니다.",
@@ -944,13 +931,13 @@
                 }
             ];
 
-            submissions = submissions.concat(mock);
-            saveSubmissions();
-            renderSubmissions();
-            showModal('🔮 모의 데이터 주입완료', '시연 및 테스트를 위해 상, 중, 하 성취수준 분포를 가진 가상의 1학년 3반 학생 답안 3건이 실시간으로 대시보드에 탑재되었습니다.');
+            mock.forEach(m => {
+                database.ref('student_submissions').push(m);
+            });
+            showModal('🔮 모의 데이터 주입완료', '성취수준 별 가상 학생 답안 3건이 실시간 파이어베이스 DB로 성공적으로 올라갔습니다.');
         }
 
-        // Window load initialization binders
+        // Window load initialization
         window.addEventListener('load', () => {
             canvas = document.getElementById('particle-canvas');
             ctx = canvas.getContext('2d');
@@ -974,12 +961,10 @@
             btnPause = document.getElementById('btn-pause');
             btnReset = document.getElementById('btn-reset');
 
-            // Set dynamic resize listeners
             initCanvas();
             setupParticles();
             tick();
 
-            // Auto binders
             slider.addEventListener('input', () => {
                 stopPlay();
                 updateStatusLabels(parseInt(slider.value));
@@ -994,7 +979,6 @@
                 updateLatticePositions();
             });
 
-            // Action listeners
             document.getElementById('btn-submit-worksheet').addEventListener('click', submitWorksheet);
             document.getElementById('btn-teacher-login').addEventListener('click', openTeacherLogin);
             document.getElementById('btn-login-confirm').addEventListener('click', verifyPassword);
@@ -1003,9 +987,6 @@
             });
             document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
             document.getElementById('btn-load-mock').addEventListener('click', loadMockData);
-
-            // Load saved student works
-            loadSubmissions();
         });
     </script>
 </body>
